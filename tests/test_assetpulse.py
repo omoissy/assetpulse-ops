@@ -1,4 +1,5 @@
 import unittest
+
 import pandas as pd
 
 from assetpulse.rul import score_failure_risk
