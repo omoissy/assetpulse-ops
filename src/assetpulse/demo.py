@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+
 import pandas as pd
 
 from assetpulse.rul import score_failure_risk
