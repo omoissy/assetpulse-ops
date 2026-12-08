@@ -5,7 +5,14 @@ import pandas as pd
 
 
 def score_failure_risk(telemetry: pd.DataFrame) -> pd.DataFrame:
-    """Compute 30-day failure probability and estimated RUL from sensor z-scores vs time-based age."""
+    """Heuristic 30-day failure risk score and RUL estimate from sensor z-scores and asset age.
+
+    This is not a trained or validated model. The logistic coefficients (-1.5 intercept, 1.1 oil
+    temperature, 1.4 dissolved H2, 0.03 per year of age above 15) are hand-set, and the z-scores are
+    computed relative to the batch being scored, so ``p_fail_30d`` is a relative risk score rather
+    than a calibrated probability. ``est_rul_days`` is a linear mapping of that score onto 5 to 180
+    days. No accuracy has been measured against observed failures.
+    """
     df = telemetry.copy()
     z_temp = (df["oil_temp_c"] - df["oil_temp_c"].mean()) / max(df["oil_temp_c"].std(ddof=0), 1e-6)
     z_gas = (df["h2_ppm"] - df["h2_ppm"].mean()) / max(df["h2_ppm"].std(ddof=0), 1e-6)

@@ -14,7 +14,10 @@ class WorkOrder(BaseModel):
 
 
 def parse_field_transcript(transcript: str) -> WorkOrder:
-    """Convert field technician voice transcript into a schema-validated work order."""
+    """Convert a field technician's text note or transcript into a schema-validated work order.
+
+    Input is text. Speech-to-text transcription is not implemented in this repository.
+    """
     asset = re.search(r"\b(TX-\d+|PUMP-\d+|SUB-\d+)\b", transcript, re.IGNORECASE)
     lower = transcript.lower()
     if any(w in lower for w in ("arcing", "trip", "overheat", "critical", "smoke")):

@@ -7,6 +7,8 @@ from scipy.optimize import Bounds, LinearConstraint, milp
 
 def schedule_maintenance(assets: pd.DataFrame, crew_hours_budget: float, spare_units_available: int) -> dict:
     """MILP maintenance scheduler minimizing expected outage SLA + travel cost vs nearest-job heuristic."""
+    # Work on positions 0..n-1 so the numpy arrays below line up with rows for any input index.
+    assets = assets.reset_index(drop=True)
     n = len(assets)
     # Net savings = avoided SLA failure penalty - (travel_cost + repair_cost)
     net_value = (
