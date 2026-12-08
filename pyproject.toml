@@ -17,7 +17,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.5", "pip-audit>=2.7"]
+# Trained C-MAPSS RUL benchmark model.
+ml = ["scikit-learn>=1.4"]
+# Offline speech-to-text for field voice notes (model ships inside the wheel).
+audio = ["pocketsphinx>=5.0,<6"]
+dev = ["pytest>=8", "ruff>=0.5", "pip-audit>=2.7", "scikit-learn>=1.4"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,0 +1,66 @@
+{
+  "engine": "PocketSphinx (bundled en-us acoustic model, en-us.lm.bin language model, default settings)",
+  "audio_source": "PocketSphinx 5.1.1 sdist test/data, sha256 675778b309a22dfc9b7d37f7621976bba491d2a5f8c59696bd77fd6d07271355",
+  "utterances": 6,
+  "audio_seconds": 27.52,
+  "reference_words": 75,
+  "word_errors": 20,
+  "corpus_wer": 0.2667,
+  "per_utterance": [
+    {
+      "id": "sense_and_sensibility_01_austen_64kb-0870",
+      "seconds": 7.1,
+      "reference": "and mister john dashwood had then leisure to consider how much there might be prudently in his power to do for them",
+      "hypothesis": "and mr john guess would have been at leisure to consider how much there might be prickly in his power to do for",
+      "ref_words": 22,
+      "word_errors": 8,
+      "wer": 0.3636
+    },
+    {
+      "id": "sense_and_sensibility_01_austen_64kb-0880",
+      "seconds": 2.99,
+      "reference": "he was not an ill disposed young man",
+      "hypothesis": "he was not until this blows young man",
+      "ref_words": 8,
+      "word_errors": 3,
+      "wer": 0.375
+    },
+    {
+      "id": "sense_and_sensibility_01_austen_64kb-0890",
+      "seconds": 5.3,
+      "reference": "unless to be rather cold hearted and rather selfish is to be ill disposed",
+      "hypothesis": "homeless to be rather cold hearted and rather selfish is to the oldest those",
+      "ref_words": 14,
+      "word_errors": 4,
+      "wer": 0.2857
+    },
+    {
+      "id": "sense_and_sensibility_01_austen_64kb-0920",
+      "seconds": 6.05,
+      "reference": "had he married a more a amiable woman he might have been made still more respectable than he was",
+      "hypothesis": "had he married a more amiable woman he might have been made still more respectable many watts",
+      "ref_words": 19,
+      "word_errors": 4,
+      "wer": 0.2105
+    },
+    {
+      "id": "sense_and_sensibility_01_austen_64kb-0930",
+      "seconds": 3.29,
+      "reference": "he might even have been made amiable himself",
+      "hypothesis": "he might even have been made the amiable himself",
+      "ref_words": 8,
+      "word_errors": 1,
+      "wer": 0.125
+    },
+    {
+      "id": "goforward",
+      "seconds": 2.79,
+      "reference": "go forward ten meters",
+      "hypothesis": "go forward ten meters",
+      "ref_words": 4,
+      "word_errors": 0,
+      "wer": 0.0
+    }
+  ],
+  "pocketsphinx_version": "5.1.1"
+}

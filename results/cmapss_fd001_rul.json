@@ -1,0 +1,58 @@
+{
+  "dataset": "NASA C-MAPSS FD001 (turbofan engine degradation simulation)",
+  "files_sha256": {
+    "train_FD001.txt": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8",
+    "test_FD001.txt": "3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851",
+    "RUL_FD001.txt": "a19c8ec94931949d0485bdc35118206e9c81c4547b422efb9cf86f4ceddbceca"
+  },
+  "model": "scikit-learn HistGradientBoostingRegressor",
+  "model_params": {
+    "max_iter": 300,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 40,
+    "random_state": 0,
+    "early_stopping": false
+  },
+  "rul_cap": 125,
+  "rolling_window": 10,
+  "sensors": [
+    "s2",
+    "s3",
+    "s4",
+    "s7",
+    "s8",
+    "s9",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s17",
+    "s20",
+    "s21"
+  ],
+  "n_features": 43,
+  "validation": {
+    "split": "by engine id, seeded",
+    "train_engines": 80,
+    "val_engines": 20,
+    "engines_in_both": 0,
+    "val_rows": 4269,
+    "rmse_all_cycles_capped_target": 15.95
+  },
+  "test": {
+    "engines": 100,
+    "rmse_vs_RUL_FD001": 19.451,
+    "phm08_score_vs_RUL_FD001": 850.049,
+    "rmse_vs_RUL_FD001_capped_at_125": 18.296,
+    "phm08_score_vs_RUL_FD001_capped_at_125": 791.075,
+    "constant_mean_baseline_rmse_vs_RUL_FD001": 43.067
+  },
+  "environment": {
+    "python": "3.13.18",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  }
+}

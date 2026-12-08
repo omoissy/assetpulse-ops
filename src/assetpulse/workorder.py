@@ -16,7 +16,7 @@ class WorkOrder(BaseModel):
 def parse_field_transcript(transcript: str) -> WorkOrder:
     """Convert a field technician's text note or transcript into a schema-validated work order.
 
-    Input is text. Speech-to-text transcription is not implemented in this repository.
+    Input is text. For WAV voice notes, ``assetpulse.audio.work_order_from_audio`` transcribes first.
     """
     asset = re.search(r"\b(TX-\d+|PUMP-\d+|SUB-\d+)\b", transcript, re.IGNORECASE)
     lower = transcript.lower()
